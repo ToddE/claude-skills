@@ -8,6 +8,16 @@ copy, or any writing meant for people outside internal technical work.
 - No metaphors like "trap" or "tax."
 - No contrastive constructions ("not X, it's Y") — state the point directly.
 - No dramatic transitions, filler phrases, or restating the same point twice.
+- No scene-setting generalizations about the state of the world, especially as an opener
+  ("Most connected products sold today come from factories in China"). Start with the
+  reader or with something the writer did or saw: "If you sell a connected product, a
+  factory in China probably designed and built it." Cut time markers adding nothing
+  ("today," "these days," "now more than ever").
+- No mirrored clauses: two clauses of the same shape joined by "and" or a comma ("Most X
+  do A, and most Y do B"). The balance reads as generated. Make one claim, or give the
+  second point its own sentence with a different shape.
+- Don't describe a subject by what it didn't do when you can name who did it ("most
+  brands didn't design the electronics" → "the factory designed the electronics").
 - Define jargon or skip it.
 - Active voice only — no passive constructions, no inanimate subjects performing human
   actions (e.g. "the complaint becomes a fix").
