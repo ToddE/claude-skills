@@ -194,11 +194,13 @@ const fullTitle = s.siteTitle && s.siteTitle !== title ? `${title} | ${s.siteTit
 
 ```ts
 // src/lib/icons.ts: reads an SVG named in frontmatter so templates render it without inline <svg>.
+// Resolve from the project root: import.meta.url points into dist/ once the build bundles this file.
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 export function icon(path: string): string {
   if (!/^\/images\/icons\/[a-z0-9-]+\.svg$/.test(path)) throw new Error(`icon path must be /images/icons/<name>.svg: ${path}`);
-  return readFileSync(new URL(`../../public${path}`, import.meta.url), 'utf8');
+  return readFileSync(join(process.cwd(), 'public', path), 'utf8');
 }
 ```
 
@@ -211,6 +213,40 @@ export function icon(path: string): string {
 ```
 
 The stylesheet sizes `.icon svg` and sets its `color`; the SVG uses `fill="currentColor"`.
+
+## Markdown plugins (Astro 7)
+
+Astro 7's default Markdown processor is Sätteri. `markdown.rehypePlugins` and `markdown.remarkPlugins` no longer run unless you install `@astrojs/markdown-remark`. Write a Sätteri hast plugin instead, and list `@astrojs/markdown-satteri` in `package.json` since the config imports it:
+
+```js
+// src/lib/external-links.mjs: class "external-link" and a new tab for links to other sites.
+export default function externalLinks({ site } = {}) {
+  const ownHost = site ? new URL(site).host : undefined;
+  return {
+    name: 'external-links',
+    element: {
+      filter: ['a'],
+      visit(node, ctx) {
+        const href = node.properties?.href;
+        if (typeof href !== 'string' || !/^https?:\/\//.test(href) || new URL(href).host === ownHost) return;
+        ctx.setProperty(node, 'className', [...(node.properties.className ?? []), 'external-link']);
+        ctx.setProperty(node, 'target', '_blank');
+        ctx.setProperty(node, 'rel', ['noopener']);
+      },
+    },
+  };
+}
+```
+
+```js
+// astro.config.mjs
+import { satteri } from '@astrojs/markdown-satteri';
+import externalLinks from './src/lib/external-links.mjs';
+// ...
+markdown: { processor: satteri({ hastPlugins: [externalLinks({ site })] }) },
+```
+
+`astro preview` in Astro 7 starts a background server; stop it with `astro preview stop`.
 
 ## Stylesheet order
 
