@@ -64,11 +64,12 @@ Default to none. When a rule can't hold for a specific piece of markup, record a
 14. **Build static and host on Cloudflare.** `output: 'static'`, `build: { format: 'directory' }`, deployed to Cloudflare (Workers static assets or Pages) from git. Server code, when needed, lives in a Worker under `/api/*`.
 15. **Keep old URLs working.** Redirects live in `content/site/redirects.md`, and an integration writes them to `dist/_redirects` as 301s (`templates/redirects.mjs`). Before migrating a site, inventory every live URL (sitemap, then a crawl) and make each one either resolve or redirect. Comment systems keyed by path (giscus, Disqus) lose a page's comments when its URL changes.
 16. **Cover accessibility basics.** A skip link to `#main`, `aria-current="page"` on the active nav link, visible focus rings, real alt text from frontmatter, one `<h1>` per page, `lang` from settings.
+17. **Open links to other sites in a new tab.** A link is external when it starts with `http(s)://` and its host differs from the site's own URL in settings. One helper in `src/lib/external-links.mjs` decides this for both kinds of link: a Sätteri plugin adds `target="_blank"`, `rel="noopener"` and an `external-link` class (for the stylesheet's icon) to markdown links, and templates spread `linkAttrs(href, Astro.site)` into every `<a>` whose `href` comes from content (nav, footer, social links). A content test fails the build on any external link in `dist/` without `target="_blank"`.
 
 ### Housekeeping
 
-17. **Add few dependencies.** Start with `astro`, plus `js-yaml` if a build script reads frontmatter. Add a package only when a feature needs it, and note the reason in CLAUDE.md. Client JavaScript is plain scripts in `public/scripts/` loaded with `defer`; no React, Vue or Svelte islands unless a feature can't work without them.
-18. **Write two kinds of docs.** The project's `CLAUDE.md` states these rules, the exceptions and the reasons (start from `templates/CLAUDE.md`). `docs/` holds step-by-step guides for the person editing content: `content.md` (adding a page, a post, a nav link), `design.md` (tokens, themes), `deployment.md`.
+18. **Add few dependencies.** Start with `astro`, plus `js-yaml` if a build script reads frontmatter. Add a package only when a feature needs it, and note the reason in CLAUDE.md. Client JavaScript is plain scripts in `public/scripts/` loaded with `defer`; no React, Vue or Svelte islands unless a feature can't work without them.
+19. **Write two kinds of docs.** The project's `CLAUDE.md` states these rules, the exceptions and the reasons (start from `templates/CLAUDE.md`). `docs/` holds step-by-step guides for the person editing content: `content.md` (adding a page, a post, a nav link), `design.md` (tokens, themes), `deployment.md`.
 
 ## Workflow
 
@@ -92,6 +93,7 @@ Default to none. When a rule can't hold for a specific piece of markup, record a
 - New text in a template: content file, then schema, then template.
 - New visual treatment: class in the stylesheet first, then markup.
 - New icon: SVG file in `public/images/icons/`, path in frontmatter.
+- New link in a template whose `href` comes from content: spread `linkAttrs(href, Astro.site)` into it.
 - Before finishing: `npm run check`, `npm run build`, and a look at the changed pages in `npm run dev`.
 
 ## Reference

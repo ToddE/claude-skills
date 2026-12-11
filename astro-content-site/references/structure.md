@@ -35,7 +35,7 @@ Starting layout for an Astro content site under the astro-content-site rules. Ad
       404.astro                  renders content/pages/404.md
       posts/[...slug].astro      renders content/posts
       rss.xml.ts                 if the site has posts
-    lib/                         helpers: icons.ts, paths.ts, redirects.mjs
+    lib/                         helpers: icons.ts, paths.ts, redirects.mjs, external-links.mjs
     styles/themes/
       default.css                the one stylesheet for this theme
   scripts/
@@ -206,7 +206,7 @@ export function icon(path: string): string {
 
 ```astro
 {s.social?.map((l) => (
-  <a class="social-link" href={l.href} aria-label={l.label}>
+  <a class="social-link" href={l.href} {...linkAttrs(l.href, Astro.site)} aria-label={l.label}>
     <span class="icon" aria-hidden="true" set:html={icon(l.icon)} />
   </a>
 ))}
@@ -214,22 +214,35 @@ export function icon(path: string): string {
 
 The stylesheet sizes `.icon svg` and sets its `color`; the SVG uses `fill="currentColor"`.
 
-## Markdown plugins (Astro 7)
+## External links (Astro 7)
 
-Astro 7's default Markdown processor is Sätteri. `markdown.rehypePlugins` and `markdown.remarkPlugins` no longer run unless you install `@astrojs/markdown-remark`. Write a Sätteri hast plugin instead, and list `@astrojs/markdown-satteri` in `package.json` since the config imports it:
+Links to other sites open in a new tab, in markdown and in templates. Keep the host check in one file. Astro 7's default Markdown processor is Sätteri: `markdown.rehypePlugins` and `markdown.remarkPlugins` no longer run unless you install `@astrojs/markdown-remark`. Write a Sätteri hast plugin instead, and list `@astrojs/markdown-satteri` in `package.json` since the config imports it:
 
 ```js
-// src/lib/external-links.mjs: class "external-link" and a new tab for links to other sites.
-export default function externalLinks({ site } = {}) {
+// src/lib/external-links.mjs
+/** True when href points to another site. `site` is the site's own URL (string or URL). */
+export function isExternal(href, site) {
+  if (typeof href !== 'string' || !/^https?:\/\//i.test(href)) return false;
   const ownHost = site ? new URL(site).host : undefined;
+  return new URL(href).host !== ownHost;
+}
+
+/** Attributes for a template link: <a href={x} {...linkAttrs(x, Astro.site)}>. */
+export function linkAttrs(href, site) {
+  return isExternal(href, site) ? { target: '_blank', rel: 'noopener' } : {};
+}
+
+// Sätteri plugin: class "external-link" (the stylesheet adds an icon) and a new tab for markdown links.
+export default function externalLinks({ site } = {}) {
   return {
     name: 'external-links',
     element: {
       filter: ['a'],
       visit(node, ctx) {
         const href = node.properties?.href;
-        if (typeof href !== 'string' || !/^https?:\/\//.test(href) || new URL(href).host === ownHost) return;
-        ctx.setProperty(node, 'className', [...(node.properties.className ?? []), 'external-link']);
+        if (!isExternal(href, site)) return;
+        const cls = node.properties.className ?? [];
+        ctx.setProperty(node, 'className', [...(Array.isArray(cls) ? cls : [cls]), 'external-link']);
         ctx.setProperty(node, 'target', '_blank');
         ctx.setProperty(node, 'rel', ['noopener']);
       },
@@ -245,6 +258,15 @@ import externalLinks from './src/lib/external-links.mjs';
 // ...
 markdown: { processor: satteri({ hastPlugins: [externalLinks({ site })] }) },
 ```
+
+```astro
+---
+import { linkAttrs } from '../lib/external-links.mjs';
+---
+{h.nav?.map((link) => <a href={link.href} {...linkAttrs(link.href, Astro.site)}>{link.label}</a>)}
+```
+
+A test in `tests/` walks `dist/` and fails on any `<a href="http...">` to another host without `target="_blank"`.
 
 `astro preview` in Astro 7 starts a background server; stop it with `astro preview stop`.
 
