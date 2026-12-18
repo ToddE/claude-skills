@@ -20,6 +20,11 @@
       "description": "Standalone use case skill: scope a feature into candidate use cases, then write each one in full (actors, basic/alternate/exception paths, post-conditions) in one fixed format. No other skills required."
     },
     {
+      "name": "house-rules",
+      "source": "./house-rules",
+      "description": "Standing rules for coding sessions: read a repository's AGENTS.md, CLAUDE.md and other local rules before writing code, and ask before committing or pushing to the default branch. Loads at session start through a hook, with a guard hook on git commit and push."
+    },
+    {
       "name": "product-management",
       "source": "./product-management",
       "description": "Seven skills covering an initiative's full lifecycle: Working Backwards PR/FAQ, use-case discovery, UML use cases, test cases, trackable requirements, persona-driven architecture review, and a claude-build implementation plan. Install the bundle, or any one skill on its own.",

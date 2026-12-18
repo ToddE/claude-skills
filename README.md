@@ -13,6 +13,7 @@ A collection of skills for [Claude AI](https://claude.ai). Each one adds a speci
 | --- | --- | --- |
 | [Clean Style](#clean-style) | Applies a strict anti-AI-slop checklist to external-facing prose. The baseline every other skill's output defers to. | Sonnet 5, medium |
 | [Use Case Builder](#use-case-builder) | Scopes a feature into candidate use cases, then writes each one in full. Standalone; no other skills needed. | Sonnet 5, medium |
+| [House Rules](#house-rules) (plugin, rules and hooks) | Standing rules for coding sessions: read a repository's own rules before writing code, and ask before committing to the default branch. Loads every session; no trigger needed. | Any |
 | [Product Management Pipeline](product-management/README.md) (plugin, 7 skills) | This set of skills is meant to give your ideas a kickstart towards becoming a product. <br/>Working Backwards PR/FAQ &rarr; Use Case Discovery &rarr; Use Case UML &rarr; {Test Cases, Requirements} &rarr; Architect Review &rarr; Build Plan (for [claude-build](https://github.com/ToddE/claude-build)). <br/>See full detail, triggers, and example prompts for each: [product-management/README.md](product-management/README.md). | Varies per skill; see that file |
 
 ## How to Use These Skills
@@ -134,6 +135,20 @@ One skill that runs use case discovery and then writes each use case in full. It
 - "What use cases do we need for a volunteer shift-scheduling tool?"
 - "Write a use case for how a returned online order gets restocked"
 - "Add an exception path to this use case for when the payment service times out"
+
+### House Rules
+
+A plugin of standing rules for Claude Code sessions. Unlike a skill, it has no trigger. A SessionStart hook loads the rules into every session, so the same rules follow you to every account and machine that installs the plugin.
+
+Install: `/plugin marketplace add ToddE/claude-skills`, then `/plugin install house-rules`. The guard hook needs `python3` on the path; without it the hook lets commands through and the rule text still applies.
+
+**Rules it loads:**
+- **Read a repo's own rules first.** Before writing code, find and follow the repository's `AGENTS.md` and `CLAUDE.md` files (nested ones too), agent rule folders, contributing and design documents, linter and CI configuration, and the nearest similar module.
+- **Don't commit to the default branch.** Before a commit on `main`, `master` or the default branch, Claude asks with three choices: create a branch and commit there, commit to the default branch this once, or don't commit.
+
+**Guard hook:** a PreToolUse hook checks each `git commit` and `git push` command. When one commits on, or pushes to, the default branch, Claude Code asks you to confirm, even in auto mode. It never blocks a command outright.
+
+To add a rule of your own, put a Markdown file in `house-rules/rules/` in your fork. Every `.md` file there loads at session start.
 
 ### Product Management Pipeline (plugin, 7 skills)
 

@@ -1,0 +1,12 @@
+{
+  "name": "house-rules",
+  "displayName": "House Rules",
+  "description": "Standing rules for coding sessions: read a repository's AGENTS.md, CLAUDE.md and other local rules before writing code, and ask before committing or pushing to the default branch.",
+  "version": "1.0.0",
+  "author": {
+    "name": "A. Todd Emerson",
+    "url": "https://github.com/ToddE/claude-skills"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/ToddE/claude-skills"
+}
