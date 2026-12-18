@@ -1,0 +1,18 @@
+name: Check persona index
+
+on:
+  push:
+    paths:
+      - "product-management/skills/review-panel/references/personas/**"
+      - "scripts/build-persona-index.py"
+  pull_request:
+    paths:
+      - "product-management/skills/review-panel/references/personas/**"
+      - "scripts/build-persona-index.py"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/build-persona-index.py --check

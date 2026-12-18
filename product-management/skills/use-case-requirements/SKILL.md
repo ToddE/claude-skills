@@ -86,6 +86,8 @@ Present the requirements list as a table first. Then ask which export the user w
 
 Don't invent tracker-specific fields (sprint, epic key, custom fields) the user hasn't given you. Leave those columns blank or omit them rather than guessing values that would silently import wrong.
 
+Before the user imports the requirements, offer a review with the review-panel skill. Check whether the review-panel skill is available in your current list of skills before offering it as if it's ready to use. If it isn't, give the user its GitHub location (https://github.com/ToddE/claude-skills/tree/main/product-management/skills/review-panel) so they can install it, or offer to fetch https://raw.githubusercontent.com/ToddE/claude-skills/main/product-management/skills/review-panel/SKILL.md and follow it in this conversation. Fetch it only if the user says yes, and fetch any reference file it names from that same folder.
+
 ## Format Reference
 
 For the exact requirement schema, CSV column spec, GitHub Issues markdown template, and worked examples for both modes, read: `references/format.md`

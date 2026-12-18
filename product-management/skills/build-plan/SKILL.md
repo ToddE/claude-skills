@@ -169,7 +169,7 @@ claude-build -k                       stop the build
 claude-build --guide                  help with setup
 ```
 
-The user reviews the table before the first run. If claude-build's state-file or config format has changed from what `references/format.md` describes, follow the current README and `examples/` in https://github.com/ToddE/claude-build and say what differs.
+The user reviews the table before the first run. Offer a review of the plan with the review-panel skill before that run. Check whether the review-panel skill is available in your current list of skills before offering it as if it's ready to use. If it isn't, give the user its GitHub location (https://github.com/ToddE/claude-skills/tree/main/product-management/skills/review-panel) so they can install it, or offer to fetch https://raw.githubusercontent.com/ToddE/claude-skills/main/product-management/skills/review-panel/SKILL.md and follow it in this conversation. Fetch it only if the user says yes, and fetch any reference file it names from that same folder. If claude-build's state-file or config format has changed from what `references/format.md` describes, follow the current README and `examples/` in https://github.com/ToddE/claude-build and say what differs.
 
 ## Format Reference
 

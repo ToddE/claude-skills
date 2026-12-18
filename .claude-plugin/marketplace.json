@@ -22,8 +22,8 @@
     {
       "name": "product-management",
       "source": "./product-management",
-      "description": "Seven skills covering an initiative's full lifecycle: Working Backwards PR/FAQ, use-case discovery, UML use cases, test cases, trackable requirements, persona-driven architecture review, and a claude-build implementation plan. Install the bundle, or any one skill on its own.",
-      "displayName": "Product Management Pipeline (all seven skills)"
+      "description": "Eight skills covering an initiative's full lifecycle: Working Backwards PR/FAQ, use-case discovery, UML use cases, persona panel reviews of any artifact, test cases, trackable requirements, persona-driven architecture review, and a claude-build implementation plan. Install the bundle, or any one skill on its own.",
+      "displayName": "Product Management Pipeline (all eight skills)"
     },
     {
       "name": "working-backwards-prfaq",
@@ -47,6 +47,15 @@
       "name": "use-case-uml",
       "source": "./product-management/skills/use-case-uml",
       "description": "Write UML-style integration use cases (actors, basic path, alternate paths, exception paths, post-conditions) in a fixed, repeatable structure.",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "review-panel",
+      "source": "./product-management/skills/review-panel",
+      "description": "Review any artifact (a PR/FAQ, use cases, test cases, requirements, mockups, specs, an architecture recommendation, a build plan) with a panel of persona reviewers: the skill recommends a panel from 22 personas, you pick, they run in parallel, and their findings merge into one list of decisions.",
       "strict": false,
       "skills": [
         "./"

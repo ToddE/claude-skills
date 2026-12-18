@@ -67,7 +67,7 @@ Start with a **Source** line linking to the use case (`**Source:** [Use Case: <N
 
 ### Step 5: Output
 
-Present the test cases as a Markdown table (or one block per test case for longer step lists, see `references/format.md`), grouped in the same order as Step 2. Offer to add test cases for any Alternate/Exception Paths the user adds to the use case later.
+Present the test cases as a Markdown table (or one block per test case for longer step lists, see `references/format.md`), grouped in the same order as Step 2. Offer to add test cases for any Alternate/Exception Paths the user adds to the use case later. Also offer a review of the test cases with the review-panel skill. Check whether the review-panel skill is available in your current list of skills before offering it as if it's ready to use. If it isn't, give the user its GitHub location (https://github.com/ToddE/claude-skills/tree/main/product-management/skills/review-panel) so they can install it, or offer to fetch https://raw.githubusercontent.com/ToddE/claude-skills/main/product-management/skills/review-panel/SKILL.md and follow it in this conversation. Fetch it only if the user says yes, and fetch any reference file it names from that same folder.
 
 ## Format Reference
 

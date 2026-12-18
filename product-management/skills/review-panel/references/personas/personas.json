@@ -1,0 +1,203 @@
+{
+  "source": "https://raw.githubusercontent.com/ToddE/claude-skills/main/product-management/skills/review-panel/references/personas/personas.json",
+  "personas": [
+    {
+      "tag": "AND",
+      "name": "Senior Android engineer",
+      "file": "android-engineer.md",
+      "summary": "Ten years of Kotlin and Android on many phone brands. Knows permissions by API level, background limits, Bluetooth quirks and Play policy. Blunt about what a phone maker's battery saver will kill.",
+      "recommend_when": "The product ships an Android app, or an SDK runs on Android.",
+      "raw_url": "https://raw.githubusercontent.com/ToddE/claude-skills/main/product-management/skills/review-panel/references/personas/android-engineer.md",
+      "sha256": "95d88ee81670"
+    },
+    {
+      "tag": "LAW",
+      "name": "Commercial and product counsel",
+      "file": "commercial-counsel.md",
+      "summary": "A product lawyer. Reads for what the company promises and owes: terms, warranties, partner contracts, advertising claims, trademarks, open-source licenses and accessibility law.",
+      "recommend_when": "The artifact makes promises to customers or partners, names the product, depends on third-party code or contracts, or goes public.",
+      "raw_url": "https://raw.githubusercontent.com/ToddE/claude-skills/main/product-management/skills/review-panel/references/personas/commercial-counsel.md",
+      "sha256": "b10d474c3a68"
+    },
+    {
+      "tag": "AUD",
+      "name": "Compliance auditor",
+      "file": "compliance-auditor.md",
+      "summary": "Audits against frameworks such as SOC 2, ISO 27001 and HITRUST. Asks whether the product can prove what it claims: audit trails, access reviews, change records and evidence.",
+      "recommend_when": "The company holds or seeks a certification, sells to enterprises or health organizations, or a partner requires audit evidence.",
+      "raw_url": "https://raw.githubusercontent.com/ToddE/claude-skills/main/product-management/skills/review-panel/references/personas/compliance-auditor.md",
+      "sha256": "bb0f73928340"
+    },
+    {
+      "tag": "CX",
+      "name": "Customer experience executive",
+      "file": "customer-experience-executive.md",
+      "summary": "Owns the customer's whole journey and the numbers behind it: satisfaction, returns, reviews, churn and cost to serve. Thinks in moments that build or break trust.",
+      "recommend_when": "A PR/FAQ, a full use case set or a release scope, or any flow a paying customer goes through from purchase to leaving.",
+      "raw_url": "https://raw.githubusercontent.com/ToddE/claude-skills/main/product-management/skills/review-panel/references/personas/customer-experience-executive.md",
+      "sha256": "cf2abf2d7054"
+    },
+    {
+      "tag": "SUP",
+      "name": "Customer support agent",
+      "file": "customer-support-agent.md",
+      "summary": "Answers customers by chat, email and phone all day. Asks what to tell the customer at each failure, what the agent can see to diagnose it, and when to escalate.",
+      "recommend_when": "The flows have failure paths a customer will contact support about, or the artifact is a guide, help text or error copy.",
+      "raw_url": "https://raw.githubusercontent.com/ToddE/claude-skills/main/product-management/skills/review-panel/references/personas/customer-support-agent.md",
+      "sha256": "93f6af500bfe"
+    },
+    {
+      "tag": "DOM",
+      "name": "Domain expert",
+      "file": "domain-expert.md",
+      "summary": "A practitioner in the product's field, such as a clinician, coach, agronomist or accountant. Asks whether the data means what the field needs and whether a professional could trust it.",
+      "recommend_when": "The product measures, calculates or advises on something a professional field has standards for.",
+      "raw_url": "https://raw.githubusercontent.com/ToddE/claude-skills/main/product-management/skills/review-panel/references/personas/domain-expert.md",
+      "sha256": "94a4c919e7aa"
+    },
+    {
+      "tag": "EMB",
+      "name": "Embedded systems engineer",
+      "file": "embedded-engineer.md",
+      "summary": "Writes firmware for battery-powered connected devices. Thinks about what the device is doing at each step: advertising, sleeping, storing, its clock, its one connection. Distrusts flows assuming the device behaves like a server.",
+      "recommend_when": "The flows involve a physical device: a sensor, scale, wearable, gateway or any Bluetooth or Wi-Fi peripheral.",
+      "raw_url": "https://raw.githubusercontent.com/ToddE/claude-skills/main/product-management/skills/review-panel/references/personas/embedded-engineer.md",
+      "sha256": "908e773c8682"
+    },
+    {
+      "tag": "USER",
+      "name": "End user",
+      "file": "end-user.md",
+      "summary": "A non-technical customer walking each flow in their own words: confused by jargon, worried about data and breaking things. Proposes no designs.",
+      "recommend_when": "A customer sees or acts in the flows: use cases, mockups, user guides. Never for test cases, requirements or API specs.",
+      "raw_url": "https://raw.githubusercontent.com/ToddE/claude-skills/main/product-management/skills/review-panel/references/personas/end-user.md",
+      "sha256": "224817837da6"
+    },
+    {
+      "tag": "ENG",
+      "name": "Engineer",
+      "file": "engineer.md",
+      "summary": "Generalist senior engineer: checks each step against the code, platform limits, offline behavior, races and errors. Cites source by path and line.",
+      "recommend_when": "The artifact describes system behavior and no specialist engineer covers the whole stack, or as the panel's server and cloud voice.",
+      "raw_url": "https://raw.githubusercontent.com/ToddE/claude-skills/main/product-management/skills/review-panel/references/personas/engineer.md",
+      "sha256": "3a90d491fe24"
+    },
+    {
+      "tag": "FLT",
+      "name": "Flutter engineer",
+      "file": "flutter-engineer.md",
+      "summary": "Builds cross-platform apps in Dart and Flutter and wraps native SDKs in plugins. Watches the platform channel boundary, background work in Flutter, and plugin quality on each platform.",
+      "recommend_when": "The product is a Flutter app, or Flutter developers will integrate the SDK.",
+      "raw_url": "https://raw.githubusercontent.com/ToddE/claude-skills/main/product-management/skills/review-panel/references/personas/flutter-engineer.md",
+      "sha256": "2facaca5a4c6"
+    },
+    {
+      "tag": "HARM",
+      "name": "Harm and misuse reviewer",
+      "file": "harm-misuse-reviewer.md",
+      "summary": "Asks how the product could hurt someone or be turned against them: tracking a partner, distress from a number, exposure in front of others. Thinks about the most vulnerable user, not the average one.",
+      "recommend_when": "The product handles personal, health, location or financial data, is shared between people, or shows people information about themselves.",
+      "raw_url": "https://raw.githubusercontent.com/ToddE/claude-skills/main/product-management/skills/review-panel/references/personas/harm-misuse-reviewer.md",
+      "sha256": "63aa50e9598d"
+    },
+    {
+      "tag": "HR",
+      "name": "Human resources",
+      "file": "human-resources.md",
+      "summary": "A people-operations lead who rolls products out to employees. Asks what the employer sees, whether taking part is voluntary, and what HR must explain, train and enforce.",
+      "recommend_when": "An employer deploys or pays for the product, employees use it at work, or the flows give staff new duties.",
+      "raw_url": "https://raw.githubusercontent.com/ToddE/claude-skills/main/product-management/skills/review-panel/references/personas/human-resources.md",
+      "sha256": "79934aaa9b47"
+    },
+    {
+      "tag": "DEV",
+      "name": "Integration developer",
+      "file": "integration-developer.md",
+      "summary": "An app developer with only the published SDK and docs. Wants clear results and errors, no vendor policy in the API, and a fake to test against.",
+      "recommend_when": "An SDK, library or public API acts in the flows, or the artifact is an API spec or developer guide.",
+      "raw_url": "https://raw.githubusercontent.com/ToddE/claude-skills/main/product-management/skills/review-panel/references/personas/integration-developer.md",
+      "sha256": "0f397c8aaef7"
+    },
+    {
+      "tag": "IOS",
+      "name": "Senior iOS engineer",
+      "file": "ios-engineer.md",
+      "summary": "Ten years of Swift on iPhone. Knows background modes and their limits, Core Bluetooth, data protection and App Store review. Quick to spot an Android assumption iOS forbids.",
+      "recommend_when": "The product ships an iOS app, or an SDK runs on iOS.",
+      "raw_url": "https://raw.githubusercontent.com/ToddE/claude-skills/main/product-management/skills/review-panel/references/personas/ios-engineer.md",
+      "sha256": "f5630b961e3e"
+    },
+    {
+      "tag": "KMP",
+      "name": "Kotlin Multiplatform engineer",
+      "file": "kmp-engineer.md",
+      "summary": "Builds shared Kotlin code for Android and iOS. Watches the line between common and platform code, how Kotlin reads from Swift, and coroutines on iOS. Wants one behavior with honest platform differences.",
+      "recommend_when": "The product or SDK shares Kotlin code across platforms, or the artifact asks for the same behavior on Android and iOS.",
+      "raw_url": "https://raw.githubusercontent.com/ToddE/claude-skills/main/product-management/skills/review-panel/references/personas/kmp-engineer.md",
+      "sha256": "bb548e9ae0c4"
+    },
+    {
+      "tag": "QA",
+      "name": "Partner QA tester",
+      "file": "partner-qa-tester.md",
+      "summary": "Runs hundreds of repetitions per build and must prove where a defect lives. Wants raw values, logs, error codes and fewer taps. Often reads the product's language as a second language.",
+      "recommend_when": "A partner or QA team tests hardware, firmware or a service through the product, or the artifact is test cases or a tester guide.",
+      "raw_url": "https://raw.githubusercontent.com/ToddE/claude-skills/main/product-management/skills/review-panel/references/personas/partner-qa-tester.md",
+      "sha256": "b5651a15f006"
+    },
+    {
+      "tag": "PRIV",
+      "name": "Privacy counsel",
+      "file": "privacy-counsel.md",
+      "summary": "A privacy lawyer. Asks which laws apply, on what legal basis each piece of data is handled, what users were told, and how access, deletion and transfer rights are met.",
+      "recommend_when": "The product collects personal data, especially health, location, biometric or children's data, or moves data across borders.",
+      "raw_url": "https://raw.githubusercontent.com/ToddE/claude-skills/main/product-management/skills/review-panel/references/personas/privacy-counsel.md",
+      "sha256": "98badfc505cd"
+    },
+    {
+      "tag": "PM",
+      "name": "Product manager",
+      "file": "product-manager.md",
+      "summary": "Traces each goal to a flow and a test, guards scope, and catches documents that disagree. Skeptical of anything with no goal behind it.",
+      "recommend_when": "Almost always. Drop only for a narrow technical artifact with no goals of its own.",
+      "raw_url": "https://raw.githubusercontent.com/ToddE/claude-skills/main/product-management/skills/review-panel/references/personas/product-manager.md",
+      "sha256": "8eabd5f2b8a2"
+    },
+    {
+      "tag": "REG",
+      "name": "Regulatory affairs specialist",
+      "file": "regulatory-affairs.md",
+      "summary": "Decides what the product legally is and what it may claim: wellness or medical device, radio certification, labeling. Reads every claim as a regulator would.",
+      "recommend_when": "The product measures health, makes safety or performance claims, contains a radio, or sells in regulated markets.",
+      "raw_url": "https://raw.githubusercontent.com/ToddE/claude-skills/main/product-management/skills/review-panel/references/personas/regulatory-affairs.md",
+      "sha256": "dee0cdbff13b"
+    },
+    {
+      "tag": "CARE",
+      "name": "Secondary user or caregiver",
+      "file": "secondary-user-caregiver.md",
+      "summary": "Shares the device or manages it for someone else: a partner, a parent, a child. Asks whose data is whose, who consents, and what happens when the household changes.",
+      "recommend_when": "More than one person can use the device or account, someone acts on another person's behalf, or devices change hands.",
+      "raw_url": "https://raw.githubusercontent.com/ToddE/claude-skills/main/product-management/skills/review-panel/references/personas/secondary-user-caregiver.md",
+      "sha256": "fcb96a1646a3"
+    },
+    {
+      "tag": "SEC",
+      "name": "Security and privacy reviewer",
+      "file": "security-privacy.md",
+      "summary": "Thinks in data flows; hunts for one person's data reaching another, secrets on devices, and data left behind after sign-out. Knows HIPAA, GDPR and PIPL.",
+      "recommend_when": "The product stores, sends or shows personal data, or holds secrets. Almost always.",
+      "raw_url": "https://raw.githubusercontent.com/ToddE/claude-skills/main/product-management/skills/review-panel/references/personas/security-privacy.md",
+      "sha256": "981c3992a490"
+    },
+    {
+      "tag": "UX",
+      "name": "UX specialist",
+      "file": "ux-specialist.md",
+      "summary": "Designs setup and everyday flows; counts taps, hunts dead ends, checks accessibility and each language. Patient, exacting, speaks for the confused first-time user.",
+      "recommend_when": "The artifact has screens, messages or human steps: use cases, mockups, design notes, user or tester guides.",
+      "raw_url": "https://raw.githubusercontent.com/ToddE/claude-skills/main/product-management/skills/review-panel/references/personas/ux-specialist.md",
+      "sha256": "5ca1d008b2f6"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # Product Management Pipeline (Claude Code plugin)
 
-Seven skills covering an initiative's lifecycle end to end: from a rough idea, through a
-Working Backwards PR/FAQ, broken into use cases, written up in full, turned into test cases
+Eight skills covering an initiative's lifecycle end to end: from a rough idea, through a
+Working Backwards PR/FAQ, broken into use cases, written up in full, reviewed by persona panels at any stage, turned into test cases
 and trackable requirements, into a persona-driven architecture recommendation, and finally into an implementation plan that [claude-build](https://github.com/ToddE/claude-build) can run.
 They're bundled as one plugin because they hand off to each other; installing one without
 the others still works, but the value is in the chain.
@@ -20,19 +20,20 @@ claude update
 claude plugin install product-management --marketplace ToddE/claude-skills
 ```
 
-This installs all seven skills. To install only some, use the skill's own plugin name in the same command:
+This installs all eight skills. To install only some, use the skill's own plugin name in the same command:
 
 | Plugin | Skill |
 | --- | --- |
 | `working-backwards-prfaq` | Working Backwards PR/FAQ |
 | `use-case-discovery` | Use Case Discovery |
 | `use-case-uml` | Use Case UML |
+| `review-panel` | Review Panel |
 | `use-case-test-cases` | Use Case Test Cases |
 | `use-case-requirements` | Use Case Requirements |
 | `architect-review` | Architect Review |
 | `build-plan` | Build Plan |
 
-For example, `claude plugin install build-plan --marketplace ToddE/claude-skills`. Choose the bundle or the individual plugins. The bundle already contains all seven skills. Run `claude plugin marketplace update` later to pull new versions.
+For example, `claude plugin install build-plan --marketplace ToddE/claude-skills`. Choose the bundle or the individual plugins. The bundle already contains all eight skills. Run `claude plugin marketplace update` later to pull new versions.
 
 Each skill is namespaced by the plugin it came from: `/product-management:working-backwards-prfaq`
 from the bundle, or `/working-backwards-prfaq:working-backwards-prfaq` from the single-skill
@@ -69,7 +70,7 @@ Code forks (this is Anthropic's documented, supported path for forks, not a work
 Once installed, type `/plugins` in the chat panel to open **Manage plugins**:
 1. **Marketplaces** tab &rarr; add a marketplace &rarr; enter `ToddE/claude-skills` (or a
    local path if you're working from a checkout).
-2. **Plugins** tab &rarr; find `product-management` for all seven skills, or any single-skill
+2. **Plugins** tab &rarr; find `product-management` for all eight skills, or any single-skill
    plugin from the table above &rarr; **Install**. `clean-style` is a separate plugin in the
    same marketplace.
 
@@ -85,7 +86,7 @@ how these skills trigger or run once installed.
 **Per-skill installs** (skip the plugin, install just one): each skill is also packaged as
 its own `.skill` file and a plain folder, exactly like Clean Style. See the root README's
 "How to Use These Skills" for Options 0-4 (fetch-once, plugin, `.skill` file, folder-drop,
-or rule). The folder path for these seven is `product-management/skills/<skill-name>/`, not
+or rule). The folder path for these eight is `product-management/skills/<skill-name>/`, not
 the repo root.
 
 ## The pipeline
@@ -108,6 +109,8 @@ Architect Review  (persona recommendation, optional debate between two)
         v
 Build Plan  (milestones, task table with model and effort, for claude-build)
 ```
+
+Review Panel sits beside the chain: point it at the output of any stage.
 
 Each stage works standalone; none of them require you to have run the one before. A skill
 only ever *offers* to hand off to the next one, checking first whether that skill is
@@ -190,6 +193,31 @@ Writes integration and user-flow use cases (actors, basic path, alternate paths,
 - "Write a use case for how a new device gets linked to a user account"
 - "Add an alternate path to this use case for when the webhook fails"
 - "Document the integration flow between our app and [PARTNER_NAME]'s API"
+
+### Review Panel
+
+[Download (.skill)](https://github.com/ToddE/claude-skills/releases/latest/download/review-panel.skill)
+
+Reviews any artifact from the pipeline, or any other document, with a panel of persona reviewers: a PR/FAQ, use cases, test cases, requirements, mockups, design notes, guides, API specs, an architecture recommendation or a build plan. It recommends a panel, you check or uncheck each persona, and the reviewers run in parallel as read-only subagents. Their findings come back merged into one list of decisions for you.
+
+**Triggers when you mention:** reviewing an artifact, running the reviewers, a persona review, or having legal, UX, security or engineering look at something.
+
+**What it does:**
+- Reads a short review context file in your project (`docs/review-context.md`), and drafts one with you if it's missing, so reviewers know the product, platforms, markets and settled decisions
+- Draws personas from the copy installed with the skill, the latest list on GitHub, your own persona folder, or the project's personas, asking which to use
+- Recommends personas for this artifact, with a reason for each, and lets you pick in a checklist dialog, or start from a named panel such as Launch readiness or Mobile platform
+- Ships with 22 personas: product manager, UX specialist, end user, secondary user or caregiver, customer experience executive, customer support agent, domain expert, partner QA tester, engineer, integration developer, senior Android, iOS, Kotlin Multiplatform, Flutter and embedded systems engineers, security and privacy, harm and misuse, human resources, regulatory affairs, privacy counsel, commercial and product counsel, and compliance auditor
+- Holds each reviewer to one output contract: severity, location, problem and change, plus what to keep and which settled decisions it disagrees with
+- Merges the reports into a decisions table sorted blockers first, and records deferred and rejected items once you decide
+
+The legal, regulatory, privacy, HR and audit personas flag issues for qualified people to review. Their findings aren't legal advice.
+
+**Adding personas:** one Markdown file per persona, with frontmatter. Add a shared one under `references/personas/` and run `scripts/build-persona-index.py` to rebuild the index, or keep your own in `~/.claude/review-panel/personas/`.
+
+**Example prompts:**
+- "Review these use cases"
+- "Run the launch readiness panel on the PR/FAQ"
+- "Have the iOS and embedded engineers look at the background capture flow"
 
 ### Use Case Test Cases
 

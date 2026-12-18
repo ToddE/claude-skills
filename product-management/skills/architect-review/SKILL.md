@@ -61,7 +61,7 @@ Follow `references/format.md` exactly: Recommended Approach, Key Tradeoffs, Risk
 
 ## Step 6: Present the result
 
-Output each persona's recommendation as its own artifact, never merged. If the user is early in the pipeline (little or no input beyond a description), offer to revisit this recommendation once use cases or requirements exist, since the picture will sharpen.
+Output each persona's recommendation as its own artifact, never merged. If the user is early in the pipeline (little or no input beyond a description), offer to revisit this recommendation once use cases or requirements exist, since the picture will sharpen. Also offer a review of the recommendation with the review-panel skill, for example its Mobile platform or SDK and API panel, as a check on feasibility and risk. Check whether the review-panel skill is available in your current list of skills before offering it as if it's ready to use. If it isn't, give the user its GitHub location (https://github.com/ToddE/claude-skills/tree/main/product-management/skills/review-panel) so they can install it, or offer to fetch https://raw.githubusercontent.com/ToddE/claude-skills/main/product-management/skills/review-panel/SKILL.md and follow it in this conversation. Fetch it only if the user says yes, and fetch any reference file it names from that same folder.
 
 If two or more personas ran, offer the debate (Step 7) as an option. Don't run it automatically; it's opt-in.
 
